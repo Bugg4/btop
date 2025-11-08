@@ -643,7 +643,14 @@ namespace Config {
 			}
 
 			for (auto& item : stringsTmp) {
-				strings.at(item.first) = item.second;
+				if (!strings.contains(item.first)){
+					Logger::warning("Trying to write key: " + string{item.first} + " which does not exist in strings map");
+				}
+				else{
+					Logger::debug("Writing key: " + string{item.first} + " with value: " + item.second);
+					strings.at(item.first) = item.second;
+				}
+					
 			}
 			stringsTmp.clear();
 
